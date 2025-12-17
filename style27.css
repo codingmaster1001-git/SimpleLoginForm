@@ -1,0 +1,131 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background-image: url("background.png");
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card {
+    position: relative;
+    width: 340px;
+    padding: 36px;
+    background: #111827;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    overflow: hidden;
+    z-index: 0;
+}
+
+.card::after {
+    content: "";
+    position:absolute;
+    top:0; left:0; right:0; bottom: 0;
+    border-radius: 18px;
+    padding:3px;
+    background: linear-gradient(270deg, #ff0057, #00ffe7, #ffbd00, #ff0057);
+    background-size: 600% 100%;
+    -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0  0);
+    -webkit-mask-composite: 
+    destination-out;
+    mask-composite: exclude;
+    animation: slideBorder 3s linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+
+h1{
+    color:#e5e7eb;
+    font-size:22px;
+    font-weight:600;
+    text-align:center;
+    margin-bottom:32px;
+}
+
+.field{
+    position:relative;
+    margin-bottom:26px;
+}
+
+.field input{
+    width:100%;
+    padding:14px 12px;
+    background:#020617;
+    border:1px solid #1f2937;
+    border-radius:10px;
+    color:#e5e7eb;
+    font-size:14px;
+    outline:none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.field span{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#020617;
+    padding:0 6px;
+    color:#9ca3af;
+    font-size:13px;
+    pointer-events:none;
+    transition:0.3s;
+}
+
+.field input:focus{
+    border-color:#6366f1;
+    box-shadow:0 0 0 2px rgba(99,102,241,0.2);
+}
+
+.field input:focus + span,
+.field input:valid + span{
+    top:-8px;
+    font-size:11px;
+    color:#6366f1;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:8px;
+    border:none;
+    border-radius:12px;
+    background:#6366f1;
+    color:#020617;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+button:hover{
+    background:#4f46e5;
+    transform: translateY(-2px);
+    box-shadow:0 12px 30px rgba(99,102,241,0.45);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform: translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideBorder{
+    0% {background-position: 0% 0%;}
+    100% {background-position: 100% 0%;}
+}
